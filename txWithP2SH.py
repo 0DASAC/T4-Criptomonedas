@@ -268,7 +268,7 @@ class Tx:
         sec = private_key.point.sec()
         # Handle p2pkh first
         if redeem_script == None:
-            # initialize a new script with [sig, sec] as the cmds        
+            # initialize a new script with [sig, sec] as the cmds
             script_sig = Script([sig, sec])
         # Else we are dealing with a p2sh
         else:
@@ -377,7 +377,6 @@ class TxOut:
         return result
 
 
-'''
 ######################
 ########TEST1#########
 ######################
@@ -404,14 +403,12 @@ txInput = TxFetcher.fetch(ttIN, testnet = True)
 # How much is the amount?
 print(txInput.tx_outs[ttIndex].amount)
 
-'''
 
 
 ###########################################
 ########P2PKH to P2PKH transaction#########
 ###########################################
 
-'''
 
 #My address:
 #secret = hash256(b'IIC3272Sucks')
@@ -472,13 +469,11 @@ print(newTx.serialize().hex())
 
 print('Tx hash:',newTx.id())
 
-'''
 
 
 #################################
 ########  P2PKH to P2SH #########
 #################################
-'''
 
 # First, we need to know which output we will be spending
 tx_hash = '230b66e03d9e6ac774ac1e9b93c4833505eca8c9e2cfb547c4d927271d9c1905'
@@ -513,10 +508,8 @@ print(newTx.verify())
 print(newTx.serialize().hex())
 
 print('Tx hash:',newTx.id())
-'''
 
 
-'''
 ##################
 ### P2SH spend ###
 ##################
@@ -543,7 +536,7 @@ redeemScript = p2pkh_script_from_address(newAddress)
 # This needs to be raw serialized (no length prefix attached)
 h160 = hash160(redeemScript.raw_serialize())
 
-# The hash160 allows us to generate a p2sh address to receive funds 
+# The hash160 allows us to generate a p2sh address to receive funds
 address = addressP2SH(h160, testnet = True)
 
 # The redeem script is wrapped up in this address (same as address; hardcoded)
@@ -586,7 +579,6 @@ print('Transaction hash:', newTx.id())
 
 
 
-'''
 
 
 
@@ -595,9 +587,9 @@ print('Transaction hash:', newTx.id())
 
 # What follows is a breakdown of the serializations we need:
 
-##what we're signing: 
+##what we're signing:
 #'''
-#01000000 01 120a05bca4e07305995ad4e5a80d40270b318db4925afcd4f4d06c3d7a10c6b2 01000000 
+#01000000 01 120a05bca4e07305995ad4e5a80d40270b318db4925afcd4f4d06c3d7a10c6b2 01000000
 #19 76a914fa6880440b3d30769851b637bf829142597a708d88ac <---- REDEEM SCRIPT
 #ffffffff 01 88 13000000000000 19 76 a9 14f3a99f3392f0d4a8d87c05841335d9f66c1ae32c 88 ac 00000000 01000000
 #
@@ -628,9 +620,9 @@ print('Transaction hash:', newTx.id())
 #
 #01 --- SIGHASHALL
 #
-#21 03152c6f90a2d0269e1358696c739641c267339cb2b23e8e6cb6298377c64b177b .. len of key/sec pub key 
+#21 03152c6f90a2d0269e1358696c739641c267339cb2b23e8e6cb6298377c64b177b .. len of key/sec pub key
 #
-#19 .. length of redeem script 
+#19 .. length of redeem script
 #76a914fa6880440b3d30769851b637bf829142597a708d88ac .. redeem script
 #
 #ffffffff 01 88 13000000000000 19 76 a9 14f3a99f3392f0d4a8d87c05841335d9f66c1ae32c 88 ac 00000000 .. the rest; OK

@@ -189,20 +189,6 @@ def p2sh_script_from_address(address):
 
     return Script([0xa9, h160, 0x87])
 
-##############################
-######     TAREA       #######
-##############################
-
-
-secret1 = hash256(b'IIC3272JoseMiguel1')
-secret2 = hash256(b'IIC3272JoseMiguel2')
-
-address_1 = "miLNNCuE745qtryfoDsRHvMUHuy6G9NYmk"
-address_2 = "mzq1T2ox6mvrSantGXuXqpYqPPQE7TTRUF"
-
-# tx1 = 8099bc4b87267f0300f9e80b033bbdf402e2135478f1b24f7051cf1f53b6e968
-# cantidad: 0.00191144
-
 
 '''
 ##############################
